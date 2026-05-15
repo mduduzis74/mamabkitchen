@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mama B's Kitchen — Promoting Healthy Eating</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5a7d2a;
+            --primary-dark: #4a6b22;
+            --accent: #d4a843;
+            --dark: #2c2c2c;
+            --light: #faf8f5;
+            --cream: #f5f0e8;
+            --text: #444;
+            --text-light: #777;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled { padding: 0.7rem 5%; }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+        }
+        .nav-cta:hover { background: var(--primary-dark); }
+        .nav-cta::after { display: none !important; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 5% 4rem;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: var(--primary);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: var(--accent);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(90,125,42,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(90,125,42,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            object-fit: cover;
+            height: 500px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        section { padding: 5rem 5%; }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--white);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .problem-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .highlight-stat {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            grid-column: 1 / -1;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .highlight-stat .big-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: linear-gradient(to bottom, var(--light), var(--cream));
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        }
+
+        .service-number {
+            position: absolute;
+            top: 1rem; left: 1rem;
+            background: var(--accent);
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            z-index: 2;
+        }
+
+        .service-content {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Health Needs Section */
+        .health-section { background: var(--white); }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .health-card {
+            background: var(--light);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .health-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .health-card:hover h4,
+        .health-card:hover p { color: white; }
+
+        .health-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .health-card:hover i { color: white; }
+
+        .health-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .health-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* How It Works */
+        .process-section { background: var(--cream); }
+
+        .process-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-step {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 200px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 50px; height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Benefits */
+        .benefits-section { background: var(--white); }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            width: 80px; height: 80px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .testimonials-section h2 { color: white; }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Order & Inquiry Section */
+        .order-section {
+            background: var(--light);
+        }
+
+        .order-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .order-form-wrapper, .tips-signup {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--primary);
+        }
+
+        .form-success {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .tips-signup {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tips-signup h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tips-signup p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tips-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-list li i {
+            color: var(--accent);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            background: #25D366;
+            color: white;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover { background: var(--primary); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-image { display: none; }
+            .hero-content { max-width: 100%; }
+            .order-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .stats-bar { gap: 2rem; }
+            .stat-number { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .checkbox-group { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: white;
+            z-index: 999;
+            padding: 5rem 2rem;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mobile-nav.active { display: flex; }
+
+        .mobile-nav a {
+            font-size: 1.3rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">Mama B's <span>KITCHEN</span></a>
+        <ul class="nav-links">
+            <li><a href="#problem">The Struggle</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#health">Health Needs</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#order" class="nav-cta">Get Started</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-mobile" onclick="toggleMobileNav()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#problem" onclick="toggleMobileNav()">The Struggle</a>
+        <a href="#services" onclick="toggleMobileNav()">Services</a>
+        <a href="#health" onclick="toggleMobileNav()">Health Needs</a>
+        <a href="#process" onclick="toggleMobileNav()">How It Works</a>
+        <a href="#order" onclick="toggleMobileNav()">Get Started</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Promoting Healthy Eating</span>
+            <h1>Plan Better. <span>Eat Better.</span> Feel Better.</h1>
+            <p>Healthy meal plans, hands-on cooking lessons, and grocery services designed for real families. Built by a qualified Food & Nutrition specialist.</p>
+            <div class="hero-buttons">
+                <a href="#order" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i> Order Your Plan
+                </a>
+                <a href="#services" class="btn btn-outline">
+                    <i class="fas fa-play"></i> Explore Services
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=800&h=600&fit=crop" alt="Healthy cooking">
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number">73%</span>
+            <span class="stat-label">of households repeat the same weekly menu</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">14</span>
+            <span class="stat-label">days of structured healthy meals</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">P50</span>
+            <span class="stat-label">starting price for full meal plan</span>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="section-header">
+            <h2>The Everyday Struggle</h2>
+            <p>Why most families stop eating well — even when they want to</p>
+        </div>
+        <div class="problems-grid">
+            <div class="problem-card">
+                <i class="fas fa-clock"></i>
+                <h3>Busy Weeks, Repetitive Meals</h3>
+                <p>We default to the same 5 dishes and lose variety, nutrients, and excitement at the dinner table.</p>
+            </div>
+            <div class="problem-card">
+                <i class="fas fa-user-friends"></i>
+                <h3>Helpers Cook What They Know</h3>
+                <p>Without guidance, the household menu narrows to a handful of familiar recipes.</p>
+            </div>
+            <div class="problem-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Shopping Without a Plan</h3>
+                <p>We overspend, overbuy, and still end the week wondering "what's for dinner?"</p>
+            </div>
+            <div class="problem-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Health Conditions Get Ignored</h3>
+                <p>Diabetes, hypertension, allergies — diets drift back to convenience without structure.</p>
+            </div>
+            <div class="highlight-stat">
+                <div class="big-number">73%</div>
+                <p>of households repeat the same weekly menu without realising it.<br>Variety isn't a luxury — it's how nutrients reach the plate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <h2>What We Offer</h2>
+            <p>Three services, one promise: healthier meals on your table</p>
+        </div>
+        <div class="services-grid">
+            <!-- Meal Planning -->
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&h=400&fit=crop')">
+                    <span class="service-number">01</span>
+                </div>
+                <div class="service-content">
+                    <h3>14-Day Meal Planner</h3>
+                    <p>Our flagship product. A flexible 14-day plan designed for real families.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 14 days of breakfast, lunch & dinner ideas</li>
+                        <li><i class="fas fa-check"></i> Complete shopping list — buy once, cook all week</li>
+                        <li><i class="fas fa-check"></i> Healthier ingredient swaps & money-saving tips</li>
+                        <li><i class="fas fa-check"></i> Free WhatsApp support group access</li>
+                    </ul>
+                    <span class="price-tag">From just P50</span>
+                </div>
+            </div>
+
+            <!-- Cooking Lessons -->
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://thumbs.dreamstime.com/b/african-american-chef-teaching-women-men-cook-kitchen-african-american-chef-teaching-women-men-cook-kitchen-116031721.jpg')">
+                    <span class="service-number">02</span>
+                </div>
+                <div class="service-content">
+                    <h3>Cooking Lessons</h3>
+                    <p>Hands-on training for you or your helper — from knife skills to balanced plates.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Train your helper to prepare meals confidently</li>
+                        <li><i class="fas fa-check"></i> Sharpen your own kitchen skills</li>
+                        <li><i class="fas fa-check"></i> Real ingredients, real recipes, real kitchens</li>
+                        <li><i class="fas fa-check"></i> Lessons align with your 14-day planner</li>
+                    </ul>
+                    <span class="price-tag">Additional fee — Contact us</span>
+                </div>
+            </div>
+
+            <!-- Grocery Service -->
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=600&h=400&fit=crop')">
+                    <span class="service-number">03</span>
+                </div>
+                <div class="service-content">
+                    <h3>Grocery Shopping Service</h3>
+                    <p>We do the shopping so the right ingredients arrive ready to cook.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Every item maps to your 14-day plan</li>
+                        <li><i class="fas fa-check"></i> Fresh produce, lean proteins & wholesome staples</li>
+                        <li><i class="fas fa-check"></i> Skip the queues — spend time with family</li>
+                        <li><i class="fas fa-check"></i> Flexible: weekly, fortnightly, or as needed</li>
+                    </ul>
+                    <span class="price-tag">Optional add-on</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Needs Section -->
+    <section class="health-section" id="health">
+        <div class="section-header">
+            <h2>Eating Well for Specific Health Needs</h2>
+            <p>A meal plan is one of the most powerful tools for managing chronic conditions</p>
+        </div>
+        <div class="health-grid">
+            <div class="health-card">
+                <i class="fas fa-tint"></i>
+                <h4>Diabetes</h4>
+                <p>Low-GI, portion-controlled meals that steady blood sugar</p>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-heart"></i>
+                <h4>Hypertension</h4>
+                <p>Reduced-sodium, heart-friendly menus rich in potassium</p>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-weight"></i>
+                <h4>Weight Goals</h4>
+                <p>Balanced calories with foods that actually satisfy</p>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-allergies"></i>
+                <h4>Allergies</h4>
+                <p>Plans that exclude triggers without losing flavor</p>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-apple-alt"></i>
+                <h4>Cholesterol</h4>
+                <p>Lean proteins, whole grains and healthy fats</p>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-users"></i>
+                <h4>Family Eating</h4>
+                <p>One plan everyone can share — no separate meals</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="section-header">
+            <h2>Why Healthy Eating Matters</h2>
+            <p>Small daily choices, life-changing results</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-bolt"></i></div>
+                <h3>More Energy</h3>
+                <p>Stable blood sugar and proper nutrients mean fewer afternoon slumps</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Stronger Immunity</h3>
+                <p>A varied, vegetable-forward diet supports the body's defenses</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-brain"></i></div>
+                <h3>Better Mood & Focus</h3>
+                <p>Real food fuels real thinking — at school, at work, at home</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-hourglass-half"></i></div>
+                <h3>Long-term Health</h3>
+                <p>Prevention beats treatment. Today's plate shapes tomorrow's health</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="testimonials-section">
+        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+        <p class="testimonial-text">"Let food be thy medicine, and medicine be thy food."</p>
+        <p class="testimonial-author">— Hippocrates</p>
+    </section>
+
+    <!-- How It Works -->
+    <section class="process-section" id="process">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>From first message to a calmer, healthier kitchen — in days</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h4>Tell Us About Your Family</h4>
+                <p>Size, preferences, any dietary needs or health conditions</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h4>Receive Your 14-Day Plan</h4>
+                <p>Delivered with shopping list and tips. Yours to keep</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h4>Add Cooking Lessons</h4>
+                <p>Optional training for your helper or yourself</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <h4>Add Grocery Shopping</h4>
+                <p>Optional — we shop so you don't have to</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">05</div>
+                <h4>Eat Well Together</h4>
+                <p>Join the WhatsApp group for support, swaps & tips</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order & Inquiry Section -->
+    <section class="order-section" id="order">
+        <div class="section-header">
+            <h2>Start Eating Better This Week</h2>
+            <p>Get your 14-day Meal Planner from just P50. Add lessons or grocery service when you're ready.</p>
+        </div>
+        <div class="order-container">
+            <!-- Order Form -->
+            <div class="order-form-wrapper">
+                <div class="form-success" id="formSuccess">
+                    <i class="fas fa-check-circle"></i> Thank you! We'll be in touch within 24 hours.
+                </div>
+                <h3><i class="fas fa-clipboard-list"></i> Place Your Order / Send Inquiry</h3>
+                <form id="orderForm" onsubmit="handleOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone / WhatsApp</label>
+                        <input type="tel" name="phone" required placeholder="e.g. 75359621">
+                    </div>
+                    <div class="form-group">
+                        <label>Email (optional)</label>
+                        <input type="email" name="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>I'm interested in:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="meal-plan"> 14-Day Meal Plan
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="cooking-lessons"> Cooking Lessons
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="grocery"> Grocery Service
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="general"> General Inquiry
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Family Size</label>
+                        <select name="family_size" required>
+                            <option value="">Select...</option>
+                            <option value="1-2">1-2 people</option>
+                            <option value="3-4">3-4 people</option>
+                            <option value="5-6">5-6 people</option>
+                            <option value="7+">7+ people</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Any dietary needs or health conditions?</label>
+                        <textarea name="notes" placeholder="e.g. Diabetes, allergies, vegetarian, etc."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred contact method</label>
+                        <select name="contact_method">
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="call">Phone Call</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i> Send Inquiry
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tips Signup -->
+            <div class="tips-signup">
+                <h3><i class="fas fa-envelope-open-text"></i> Healthy Eating Tips</h3>
+                <p>Sign up for weekly tips, seasonal recipes, and exclusive offers delivered straight to your phone.</p>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check"></i> Weekly meal prep tips</li>
+                    <li><i class="fas fa-check"></i> Seasonal ingredient guides</li>
+                    <li><i class="fas fa-check"></i> Healthy swap ideas</li>
+                    <li><i class="fas fa-check"></i> Exclusive member discounts</li>
+                </ul>
+                <form id="tipsForm" onsubmit="handleTipsSignup(event)">
+                    <div class="form-group">
+                        <label style="color: white; opacity: 0.9;">WhatsApp Number</label>
+                        <input type="tel" name="tip_phone" required placeholder="e.g. 75359621" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: white;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: white; opacity: 0.9;">First Name</label>
+                        <input type="text" name="tip_name" required placeholder="Your name" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: white;">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center; background: var(--accent); color: var(--dark);">
+                        <i class="fas fa-bell"></i> Sign Up for Tips
+                    </button>
+                </form>
+                <div class="form-success" id="tipsSuccess" style="background: rgba(255,255,255,0.2); color: white; margin-top: 1rem;">
+                    <i class="fas fa-check-circle"></i> You're signed up! Watch for your first tip.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/26775359621" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Mama B's Kitchen</h3>
+                <p>Promoting healthy eating, one household at a time. Built by an experienced Home Economics graduate with a major in Food and Nutrition.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Meal Planning</a></li>
+                    <li><a href="#services">Cooking Lessons</a></li>
+                    <li><a href="#services">Grocery Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#problem">About</a></li>
+                    <li><a href="#health">Health Needs</a></li>
+                    <li><a href="#process">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:75359621"><i class="fas fa-phone"></i> 75359621</a></li>
+                    <li><a href="https://wa.me/26775359621"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    <li><a href="#order">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Mama B's Kitchen. Plan better · Eat better · Feel better</p>
+        </div>
+    </footer>
+
+    <!-- Modal for quick order -->
+    <div class="modal-overlay" id="quickModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Quick Order</h3>
+            <p style="margin-bottom: 1rem; color: var(--text-light);">Fill in your details and we'll contact you to confirm your order.</p>
+            <form onsubmit="handleQuickOrder(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="tel" required placeholder="e.g. 75359621">
+                </div>
+                <div class="form-group">
+                    <label>Service</label>
+                    <select required>
+                        <option value="">Select service...</option>
+                        <option value="meal-plan">14-Day Meal Plan (P50)</option>
+                        <option value="meal-plus-lessons">Meal Plan + Cooking Lessons</option>
+                        <option value="full-package">Full Package (Plan + Lessons + Grocery)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-paper-plane"></i> Submit Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile nav toggle
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form handlers
+        function handleOrder(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            // Simulate form submission
+            document.getElementById('formSuccess').style.display = 'block';
+            form.reset();
+
+            // In production, this would send to a backend
+            console.log('Order/Inquiry submitted:', Object.fromEntries(formData));
+
+            setTimeout(() => {
+                document.getElementById('formSuccess').style.display = 'none';
+            }, 5000);
+        }
+
+        function handleTipsSignup(e) {
+            e.preventDefault();
+            const form = e.target;
+
+            document.getElementById('tipsSuccess').style.display = 'block';
+            form.reset();
+
+            setTimeout(() => {
+                document.getElementById('tipsSuccess').style.display = 'none';
+            }, 5000);
+        }
+
+        function handleQuickOrder(e) {
+            e.preventDefault();
+            closeModal();
+            alert('Thank you! We will contact you shortly to confirm your order.');
+        }
+
+        function closeModal() {
+            document.getElementById('quickModal').classList.remove('active');
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.problem-card, .service-card, .health-card, .benefit-card, .process-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add to any button that should open quick modal
+        document.querySelectorAll('.service-card .btn-primary').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('quickModal').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
